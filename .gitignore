@@ -15,3 +15,6 @@ data/
 
 # Environment
 .env
+
+# Secret
+k8s/secret.yaml

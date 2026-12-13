@@ -19,6 +19,29 @@ spec:
           image: ghcr.io/fatherluchacho2004/storingsmelder:1.1
           ports:
             - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: storingsmelder-config
           env:
+            - name: DB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: storingsmelder-config
+                  key: POSTGRES_USER
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: storingsmelder-config
+                  key: POSTGRES_DB
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: storingsmelder-config
+                  key: DB_HOST
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: storingsmelder-secret
+                  key: POSTGRES_PASSWORD
             - name: DATABASE_URL
-              value: "postgresql://postgres:mijnietssecurederewachtwoord@db:5432/postgres"  # TODO
+              value: "postgresql://$(DB_USER):$(DB_PASSWORD)@$(DB_HOST):5432/$(DB_NAME)"
